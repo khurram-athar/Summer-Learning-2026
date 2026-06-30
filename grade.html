@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer Review Kickstart</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Summer Review Kickstart</a>
+  <nav><a href="index.html">All grades</a><a href="parent-dashboard.html">Parent Daily Report</a></nav>
+</header>
+<div class="wrap">
+  <h1 id="page-title">Grade</h1>
+  <div class="kid-banner" id="kid-banner"></div>
+  <div class="day-row" id="day-row"></div>
+  <div id="day-content"></div>
+</div>
+<footer class="site">Scores save to this browser's storage only.</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script>
+  const grade = new URLSearchParams(window.location.search).get("grade") || "2";
+  document.getElementById("page-title").textContent = "Grade " + grade + " — Summer Review";
+  document.title = "Grade " + grade + " — Summer Review Kickstart";
+
+  const loader = document.createElement("script");
+  loader.src = "data/grade" + grade + ".js";
+  loader.onload = () => initGradePage(grade, window.CURRICULUM);
+  loader.onerror = () => {
+    document.getElementById("day-content").innerHTML =
+      "<p>No curriculum found for grade " + grade + ".</p>";
+  };
+  document.head.appendChild(loader);
+</script>
+</body>
+</html>
